@@ -1,0 +1,562 @@
+C:\Users\USER\Desktop\smart-buy// user.js - handles offline registration & login using localStorage/sessionStorage
+document.addEventListener("DOMContentLoaded", () => {
+  const registerForm = document.getElementById("registerForm");
+  const loginForm = document.getElementById("loginForm");
+
+  if (registerForm) {
+    registerForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = document.getElementById("name").value.trim();
+      const email = document.getElementById("email").value.trim().toLowerCase();
+      const password = document.getElementById("password").value;
+      const confirmPassword = document.getElementById("confirmPassword").value;
+
+      if (!name || !email || !password) {
+        alert("Please fill all fields.");
+        return;
+      }
+      if (password !== confirmPassword) {
+        alert("Passwords do not match.");
+        return;
+      }
+
+      // naive single-user storage (for SIWES demo)
+      const users = JSON.parse(localStorage.getItem('smartbuy_users') || '[]');
+      if (users.find(u => u.email === email)) {
+        alert('An account with that email already exists.');
+        return;
+      }
+      users.push({ name, email, password });
+      localStorage.setItem('smartbuy_users', JSON.stringify(users));
+      alert('Registration successful. Please login.');
+      window.location.href = 'login.html';
+    });
+  }
+
+  if (loginForm) {
+    loginForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const email = document.getElementById("loginEmail").value.trim().toLowerCase();
+      const password = document.getElementById("loginPassword").value;
+
+      const users = JSON.parse(localStorage.getItem('smartbuy_users') || '[]');
+      const user = users.find(u => u.email === email && u.password === password);
+      if (user) {
+        sessionStorage.setItem('loggedInUser', user.name);
+        alert(`Welcome back, ${user.name}!`);
+        window.location.href = 'index.html';
+      } else {
+        alert('Invalid email or password.');
+      }
+    });
+  }
+});
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Smart Buy - About</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header>
+    <h1>Smart Buy</h1>
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="products.html">Products</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="login.html">Login</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="about container">
+    <h2 class="section-title">About Smart Buy</h2>
+    <p>Smart Buy is a simple demo e-commerce site created during my SIWES training to demonstrate core web development concepts. The site showcases a variety of products across categories including electronics, fashion and groceries.</p>
+
+    <p style="margin-top:12px;">Our goal is to provide a learning project that demonstrates page structure, styling and basic interactivity — everything a beginner web developer should know before moving into backend integration and real payment systems.</p>
+  </main>
+
+  <footer>
+    <div class="container center">
+      <p>Contact: +2349161833066 | udejohnchi@gmail.com</p>
+      <p>&copy; 2025 Smart Buy. All rights reserved.</p>
+    </div>
+  </footer>
+</body>
+</html>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Smart Buy - Contact</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header>
+    <h1>Smart Buy</h1>
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="products.html">Products</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="login.html">Login</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="contact container">
+    <h2 class="section-title">Contact Us</h2>
+    <p class="center">Have questions? Reach out and we’ll get back to you.</p>
+
+    <div class="form-container">
+      <form class="form" onsubmit="event.preventDefault(); alert('Message sent (demo).')">
+        <input type="text" placeholder="Your name" required />
+        <input type="email" placeholder="Your email" required />
+        <textarea placeholder="Your message" required></textarea>
+        <button type="submit">Send Message</button>
+      </form>
+    </div>
+
+    <div style="text-align:center; margin-top:12px;">
+      <p>Phone: +2349161833066</p>
+      <p>Email: <a href="mailto:udejohnchi@gmail.com">udejohnchi@gmail.com</a></p>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container center">
+      <p>&copy; 2025 Smart Buy. All rights reserved.</p>
+    </div>
+  </footer>
+</body>
+</html>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Smart Buy - Home</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header>
+    <h1>Smart Buy</h1>
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="products.html">Products</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="login.html">Login</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="hero-text container">
+      <h2>Welcome to Smart Buy – Your One-Stop Online Store</h2>
+      <p>Explore a mix of electronics, fashion, and groceries — quality items at great prices. Shop smart, live better.</p>
+      <a class="btn" href="products.html">Shop Now</a>
+    </div>
+    <div style="max-width:520px;">
+      <img src="smartwatch.jpg" alt="shopping" style="width:100%; border-radius:12px; box-shadow:0 6px 18px rgba(12,24,40,0.08);" />
+    </div>
+  </section>
+
+  <section class="products container">
+    <h2 class="section-title">Featured Products</h2>
+    <div class="products-grid">
+      <div class="card">
+        <img src="smartphone.jpg" alt="Smartphone">
+        <div class="card-body">
+          <h3>Smartphone</h3>
+          <p class="price">₦150,000</p>
+          <p>Powerful camera, long battery life and vivid display.</p>
+        </div>
+        <div class="card-actions">
+          <button class="buy-btn" onclick="alert('Added to cart (demo)')">Buy Now</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="sweater.jpg" alt="Sweater">
+        <div class="card-body">
+          <h3>Cozy Sweater</h3>
+          <p class="price">₦8,500</p>
+          <p>Warm and stylish for cooler days.</p>
+        </div>
+        <div class="card-actions">
+          <button class="buy-btn" onclick="alert('Added to cart (demo)')">Buy Now</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="headphone.jpg" alt="Headphones">
+        <div class="card-body">
+          <h3>Wireless Headphones</h3>
+          <p class="price">₦25,000</p>
+          <p>Clear sound and comfortable fit for daily use.</p>
+        </div>
+        <div class="card-actions">
+          <button class="buy-btn" onclick="alert('Added to cart (demo)')">Buy Now</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="groceries.png" alt="Groceries">
+        <div class="card-body">
+          <h3>Grocery Pack</h3>
+          <p class="price">₦6,200</p>
+          <p>Essential groceries packed for convenience.</p>
+        </div>
+        <div class="card-actions">
+          <button class="buy-btn" onclick="alert('Added to cart (demo)')">Buy Now</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container center">
+      <p>Contact: +2349161833066 | udejohnchi@gmail.com</p>
+      <p>&copy; 2025 Smart Buy. All rights reserved.</p>
+    </div>
+  </footer>
+</body>
+</html>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Smart Buy - Login</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="user.js" defer></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header>
+    <h1>Smart Buy</h1>
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="products.html">Products</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="register.html">Register</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="form-container">
+    <h2 class="center" style="color:#ff7a00;">Login</h2>
+    <form id="loginForm" class="form">
+      <input type="email" id="loginEmail" placeholder="Email Address" required />
+      <input type="password" id="loginPassword" placeholder="Password" required />
+      <button type="submit">Login</button>
+    </form>
+    <p class="center" style="margin-top:12px;">Don't have an account? <a href="register.html">Register here</a>.</p>
+  </main>
+
+  <footer>
+    <div class="container center">
+      <p>&copy; 2025 Smart Buy. All rights reserved.</p>
+    </div>
+  </footer>
+</body>
+</html>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Smart Buy - Products</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header>
+    <h1>Smart Buy</h1>
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="products.html">Products</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="login.html">Login</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section class="products container">
+    <h2 class="section-title">All Products</h2>
+    <div class="products-grid">
+      <!-- Product 1 -->
+      <div class="card">
+        <img src="smartphone.jpg" alt="Smartphone">
+        <div class="card-body">
+          <h3>Smartphone</h3>
+          <p class="price">₦150,000</p>
+          <p>128GB storage, 6GB RAM, great battery life.</p>
+        </div>
+        <div class="card-actions">
+          <button class="buy-btn" onclick="alert('Demo: Add Smartphone')">Buy Now</button>
+        </div>
+      </div>
+
+      <!-- Product 2 -->
+      <div class="card">
+        <img src="headphone.jpg" alt="Headphones">
+        <div class="card-body">
+          <h3>Wireless Headphones</h3>
+          <p class="price">₦25,000</p>
+          <p>Bluetooth 5.0, 30h battery, noise reduction.</p>
+        </div>
+        <div class="card-actions">
+          <button class="buy-btn" onclick="alert('Demo: Add Headphones')">Buy Now</button>
+        </div>
+      </div>
+
+      <!-- Product 3 -->
+      <div class="card">
+        <img src="sweater.jpg" alt="Sweater">
+        <div class="card-body">
+          <h3>Casual Sweater</h3>
+          <p class="price">₦8,500</p>
+          <p>Comfortable cotton knit, multiple sizes available.</p>
+        </div>
+        <div class="card-actions">
+          <button class="buy-btn" onclick="alert('Demo: Add Sweater')">Buy Now</button>
+        </div>
+      </div>
+
+      <!-- Product 4 -->
+      <div class="card">
+        <img src="groceries.png" alt="Groceries">
+        <div class="card-body">
+          <h3>Grocery Pack</h3>
+          <p class="price">₦6,200</p>
+          <p>Selected everyday essentials packed together.</p>
+        </div>
+        <div class="card-actions">
+          <button class="buy-btn" onclick="alert('Demo: Add Grocery Pack')">Buy Now</button>
+        </div>
+      </div>
+
+      <!-- Product 5 (mixed) -->
+      <div class="card">
+        <img src="laptop.jpg" alt="Laptop">
+        <div class="card-body">
+          <h3>Ultra Laptop</h3>
+          <p class="price">₦420,000</p>
+          <p>Lightweight, fast SSD, ideal for students and devs.</p>
+        </div>
+        <div class="card-actions">
+          <button class="buy-btn" onclick="alert('Demo: Add Laptop')">Buy Now</button>
+        </div>
+      </div>
+
+      <!-- Product 6 -->
+      <div class="card">
+        <img src="mp3.jpg" alt="Speaker">
+        <div class="card-body">
+          <h3>Bluetooth Speaker</h3>
+          <p class="price">₦12,500</p>
+          <p>Rich bass and portable design.</p>
+        </div>
+        <div class="card-actions">
+          <button class="buy-btn" onclick="alert('Demo: Add Speaker')">Buy Now</button>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <footer>
+    <div class="container center">
+      <p>Contact: +2349161833066 | udejohnchi@gmail.com</p>
+      <p>&copy; 2025 Smart Buy. All rights reserved.</p>
+    </div>
+  </footer>
+</body>
+</html>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Smart Buy - Register</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="user.js" defer></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header>
+    <h1>Smart Buy</h1>
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="products.html">Products</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="login.html">Login</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="form-container">
+    <h2 class="center" style="color:#ff7a00;">Create an Account</h2>
+    <form id="registerForm" class="form">
+      <input type="text" id="name" placeholder="Full Name" required />
+      <input type="email" id="email" placeholder="Email Address" required />
+      <input type="password" id="password" placeholder="Password" required />
+      <input type="password" id="confirmPassword" placeholder="Confirm Password" required />
+      <button type="submit">Register</button>
+    </form>
+    <p class="center" style="margin-top:12px;">Already have an account? <a href="login.html">Login here</a>.</p>
+  </main>
+
+  <footer>
+    <div class="container center">
+      <p>&copy; 2025 Smart Buy. All rights reserved.</p>
+    </div>
+  </footer>
+</body>
+</html>
+
+// script.js - general small interactions
+document.addEventListener('DOMContentLoaded', () => {
+  // show logged in user (if any) in nav by appending a small greeting
+  const username = sessionStorage.getItem('loggedInUser');
+  if (username) {
+    const nav = document.querySelector('header nav ul');
+    if (nav) {
+      const li = document.createElement('li');
+      li.style.listStyle = 'none';
+      li.style.marginLeft = '14px';
+      li.innerHTML = `<span style="color:#fff;font-weight:700;">Hi, ${username}</span> <a href="#" id="logoutLink" style="margin-left:8px;color:#fff;text-decoration:underline;">Logout</a>`;
+      nav.appendChild(li);
+      const logoutLink = document.getElementById('logoutLink');
+      logoutLink && logoutLink.addEventListener('click', (e) => {
+        e.preventDefault();
+        sessionStorage.removeItem('loggedInUser');
+        alert('You have logged out.');
+        window.location.href = 'index.html';
+      });
+    }
+  }
+});
+
+/* style.css - Orange & Blue theme */
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Poppins', Arial, sans-serif; }
+body { background: #f7f9fc; color: #222; line-height: 1.6; }
+
+/* Header */
+header {
+  background: linear-gradient(90deg, #ff7a00, #007bff);
+  color: #fff;
+  padding: 12px 6%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+header h1 { font-size: 1.4rem; letter-spacing: 1px; }
+nav ul { list-style: none; display: flex; gap: 18px; align-items:center; }
+nav a { color: #fff; text-decoration: none; font-weight: 600; }
+nav a:hover { opacity: 0.9; text-decoration: underline; }
+
+/* Hero */
+.hero {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 40px;
+  padding: 60px 6%;
+  background: linear-gradient(to right, rgba(0,0,0,0.05), rgba(0,0,0,0.02));
+}
+.hero .hero-text { max-width: 700px; color: #0b253f; }
+.hero h2 { font-size: 2.2rem; margin-bottom: 16px; color: #003366; }
+.hero p { margin-bottom: 20px; color: #264653; }
+.btn {
+  display: inline-block;
+  background: #ff7a00;
+  color: #fff;
+  padding: 12px 20px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 700;
+  transition: transform .15s ease, background .15s;
+}
+.btn:hover { transform: translateY(-3px); background: #007bff; }
+
+/* Products */
+.section-title { text-align:center; color:#007bff; font-size:1.8rem; margin: 12px 0 24px; }
+.products { padding: 48px 6%; }
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px,1fr));
+  gap: 24px;
+}
+.card {
+  background: #fff;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 6px 18px rgba(12,24,40,0.06);
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+}
+.card img { width:100%; height:180px; object-fit:cover; display:block; }
+.card-body { padding: 14px 16px; }
+.card h3 { color: #ff7a00; margin-bottom: 8px; }
+.card p.price { color: #007bff; font-weight:700; margin-bottom: 12px; }
+.card .card-actions { padding: 0 16px 18px 16px; display:flex; gap:10px; justify-content:center; }
+.buy-btn { background:#007bff; color:#fff; border:none; padding:10px 14px; border-radius:8px; cursor:pointer; font-weight:600; }
+.buy-btn:hover { background:#ff7a00; }
+
+/* About / Contact */
+.container { max-width:1100px; margin:0 auto; padding: 0 16px; }
+.about, .contact { padding: 40px 6%; background: #fff; border-radius: 12px; margin: 20px 6%; box-shadow: 0 4px 12px rgba(12,24,40,0.04); }
+.about p, .contact p { color:#333; }
+
+/* Forms */
+.form-container { max-width:480px; margin: 18px auto; padding: 20px; }
+.form { display:flex; flex-direction:column; gap:12px; }
+input[type="text"], input[type="email"], input[type="password"], textarea {
+  padding: 12px; border-radius:8px; border:1px solid #e0e6ef; font-size:1rem;
+}
+textarea { min-height:120px; resize:vertical; }
+.form button { padding:12px; border-radius:8px; border:none; background:#ff7a00; color:#fff; font-weight:600; cursor:pointer; }
+.form button:hover { background:#007bff; }
+
+/* Footer */
+footer { background: linear-gradient(90deg,#007bff,#ff7a00); color:#fff; text-align:center; padding:18px 6%; margin-top:30px; }
+
+/* Utilities */
+.center { text-align:center; }
+
+/* Responsive */
+@media (max-width:800px) {
+  .hero { padding: 36px 6%; flex-direction:column; text-align:center; }
+  header { padding:10px 4%; }
+  nav ul { gap:10px; }
+  .card img { height:160px; }
+}
